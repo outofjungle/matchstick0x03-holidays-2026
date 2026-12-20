@@ -1,0 +1,36 @@
+# PlatformIO build artifacts and cache
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# PlatformIO compiled output
+*.elf
+*.bin
+*.map
+*.hex
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editor
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+
+# OS generated
+Thumbs.db
