@@ -1,6 +1,7 @@
 # Matchstick 0x03: Holidays 2026
 
-50-LED strand on DATA1 (GPIO9), same controller as `matchstick0x03-test`.
+Two independent 50-LED strands on DATA1 (GPIO9) and DATA2 (GPIO11), same controller as `matchstick0x03-test`.
+Step 1 tests CH1 only; CH2 is assumed to have the same color order.
 
 ## Step 1: find the color order
 
@@ -39,16 +40,17 @@ The first holiday build downloads the pioarduino platform (a few minutes). If it
 
 ## HomeKit
 
-The strand is a plain on/off light named "Holiday Lights" (HomeSpan, no dimming or color).
-Off fades to black over 1 s and pauses the animation; On fades back in where it left off.
-It powers up ON.
+A bridge, "Holiday Lights", with two plain on/off lights: "Holiday Lights 1" (CH1) and
+"Holiday Lights 2" (CH2). No dimming or color (HomeSpan). Each strand has its own animation,
+hue and lap count. Off fades that strand to black over 1 s and pauses it; On fades back in where
+it left off. Both power up ON.
 
 1. Flash, then open the serial monitor and press `W` to enter your WiFi SSID and password.
    (Or hold SW1 for 10 s to start the open "Holiday-Setup" AP and use its portal.)
 2. In the Home app: Add Accessory, then enter the setup code from `src/holiday/pairing_config.h`.
 
-SW1: tap = crossfade to the other animation (when on, and not already fading) and restart the
-lap count; hold 10 s = WiFi setup AP.
+SW1: tap = crossfade every strand that is on (and not already fading) to the other animation and
+restart its lap count; hold 10 s = WiFi setup AP.
 Serial `F` = factory reset (erases WiFi and pairing).
 
 ## Settings (`[env:holiday]` in platformio.ini)
@@ -60,4 +62,4 @@ Serial `F` = factory reset (erases WiFi and pairing).
 | `RAIN_LAPS` / `TWINKLE_LAPS` | `3` / `3` | hue laps before switching to the other animation |
 | `FADE_MS` | `30000` | crossfade length between animations |
 
-`STRAND_LEDS`, `STRAND_PIN` and `STRAND_BRIGHTNESS` are in the shared `[env]` section.
+`STRAND_LEDS`, `STRAND_PIN` / `STRAND_PIN2` and `STRAND_BRIGHTNESS` are in the shared `[env]` section.
