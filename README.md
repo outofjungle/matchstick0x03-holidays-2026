@@ -24,9 +24,18 @@ Then set `-DSTRAND_ORDER=<order>` in `[env:holiday]` in `platformio.ini`.
 
     make flash-holiday
 
-Triadic rain (`src/holiday/triadic_rain.h`), ported from `homekit-matchstick-sputter`.
-The primary hue drifts around the color wheel (one lap per `HUE_CYCLE_MS`, default 3 min),
-and the other two raindrop colors stay 120 and 240 degrees away from it.
+Two triadic animations ported from `homekit-matchstick-sputter`, sharing one primary hue
+that drifts around the color wheel (one lap per `HUE_CYCLE_MS`). The other two colors
+stay 120 and 240 degrees from it.
+
+- **Rain** (`src/holiday/triadic_rain.h`): soft raindrops fade in and out over a slowly shimmering base.
+- **Twinkle** (`src/holiday/triadic_twinkle.h`): LEDs flash out and back in, in the same three colors.
+
+It runs `RAIN_LAPS` laps of rain, crossfades (`FADE_MS`) to twinkle for `TWINKLE_LAPS` laps,
+then crossfades back, and repeats. Starts on rain at hue 0.
+
+The first holiday build downloads the pioarduino platform (a few minutes). If it fails with a
+`tool-esptoolpy` error, just run the build again.
 
 ## HomeKit
 
@@ -36,12 +45,19 @@ It powers up ON.
 
 1. Flash, then open the serial monitor and press `W` to enter your WiFi SSID and password.
    (Or hold SW1 for 10 s to start the open "Holiday-Setup" AP and use its portal.)
-2. In the Home app: Add Accessory, then enter the setup code from `src/holiday/pairing_config.h`
-   (or type `Q` in the monitor to print the QR).
+2. In the Home app: Add Accessory, then enter the setup code from `src/holiday/pairing_config.h`.
 
-SW1: tap = switch animation (when on); hold 10 s = WiFi setup AP.
+SW1: tap = crossfade to the other animation (when on, and not already fading) and restart the
+lap count; hold 10 s = WiFi setup AP.
 Serial `F` = factory reset (erases WiFi and pairing).
 
 ## Settings (`[env:holiday]` in platformio.ini)
 
-`HUE_CYCLE_MS` (lap time), `RAIN_LAPS` / `TWINKLE_LAPS`, `FADE_MS` (crossfade), `STRAND_ORDER`.
+| Flag | Default | Meaning |
+|------|---------|---------|
+| `STRAND_ORDER` | `RGB` | LED color order from step 1 |
+| `HUE_CYCLE_MS` | `60000` | time for the primary hue to go once around the wheel |
+| `RAIN_LAPS` / `TWINKLE_LAPS` | `3` / `3` | hue laps before switching to the other animation |
+| `FADE_MS` | `30000` | crossfade length between animations |
+
+`STRAND_LEDS`, `STRAND_PIN` and `STRAND_BRIGHTNESS` are in the shared `[env]` section.
